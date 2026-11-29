@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v1.0.36
+No changes in this release, just a fix to broken release CI.
+
 ## v1.0.35
 ### Fixed
 * Fixed an issue where the wrong BurstPQS dll could be loaded on file systems
