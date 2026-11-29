@@ -28,7 +28,10 @@ jobs:
 
       - name: Download Retooled Libs
         run: |
-          gh release download 1.13.0-rc0 --repo KSP1Retooled/retooled --pattern retooled-refs.zip -O D:\\retooled-refs.zip
+          # All retooled releases are prereleases, so `gh release download` without a tag won't find them.
+          tag=$(gh release list --repo KSP1Retooled/retooled --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName')
+          echo "Using retooled $tag"
+          gh release download "$tag" --repo KSP1Retooled/retooled --pattern retooled-refs.zip -O D:\\retooled-refs.zip
           unzip -q D:\\retooled-refs.zip -d ${{ env.RETOOLED_ROOT }}
         shell: bash
 
